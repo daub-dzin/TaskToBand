@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.InputFilter;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -63,7 +64,8 @@ public class MainActivity extends Activity {
         taskInput.setTextSize(17);
         taskInput.setTextColor(Color.rgb(30, 40, 55));
         taskInput.setHint("Например:\nКупить продукты\nПозвонить электрику\nЗабрать посылку");
-        taskInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        taskInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+        taskInput.setFilters(new InputFilter[]{new InputFilter.AllCaps()});
         taskInput.setSingleLine(false);
         taskInput.setMinLines(8);
         taskInput.setPadding(dp(14), dp(14), dp(14), dp(14));
@@ -178,3 +180,4 @@ public class MainActivity extends Activity {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 }
+
